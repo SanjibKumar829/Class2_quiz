@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 2 Revision Quiz 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --card: #ffffff;
+    --primary: #ff6b35;
+    --secondary: #4ecdc4;
+    --accent: #ffe66d;
+    --purple: #a29bfe;
+    --green: #55efc4;
+    --red: #ff7675;
+    --text: #2d3436;
+    --muted: #636e72;
+    --border: #ffeaa7;
+    --science: #fd79a8;
+    --english: #74b9ff;
+    --maths: #55efc4;
+    --shadow: 0 8px 32px rgba(255,107,53,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 15% 15%, #ffe6661a 0%, transparent 50%),
+      radial-gradient(circle at 85% 85%, #fd79a81a 0%, transparent 50%),
+      radial-gradient(circle at 85% 15%, #74b9ff1a 0%, transparent 40%);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7b733 100%);
+    padding: 28px 20px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.35);
+  }
+  header::before {
+    content: '⭐🌙⭐🌙⭐🌙⭐';
+    position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    font-size: 14px; opacity: 0.5; letter-spacing: 6px;
+  }
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: #fff;
+    font-weight: 800;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.15);
+    letter-spacing: 0.5px;
+  }
+  header p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1rem;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .stars-row { font-size: 1.4rem; margin-top: 8px; }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 16px 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 10px 22px;
+    border: 3px solid transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--card);
+    color: var(--muted);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  .tab-btn:hover { transform: translateY(-2px); }
+  .tab-btn.active-science { background: var(--science); color: #fff; border-color: var(--science); box-shadow: 0 4px 14px rgba(253,121,168,0.4); }
+  .tab-btn.active-english { background: var(--english); color: #fff; border-color: var(--english); box-shadow: 0 4px 14px rgba(116,185,255,0.4); }
+  .tab-btn.active-maths  { background: #00b894; color: #fff; border-color: #00b894; box-shadow: 0 4px 14px rgba(0,184,148,0.4); }
+  .tab-btn.active-all    { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 14px rgba(255,107,53,0.4); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    max-width: 700px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar-bg {
+    background: #e0e0e0;
+    border-radius: 50px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 50px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  /* ── QUIZ AREA ── */
+  .quiz-container {
+    max-width: 700px;
+    margin: 20px auto 40px;
+    padding: 0 16px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 28px 28px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--border);
+    animation: slideIn 0.35s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    border-radius: 24px 24px 0 0;
+  }
+  .card-science::before { background: linear-gradient(90deg, var(--science), #e84393); }
+  .card-english::before { background: linear-gradient(90deg, var(--english), #0984e3); }
+  .card-maths::before  { background: linear-gradient(90deg, #55efc4, #00b894); }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .q-number {
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .badge-science { background: var(--science); }
+  .badge-english { background: var(--english); }
+  .badge-maths   { background: #00b894; }
+
+  .q-subject-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .q-text {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+
+  /* ── OPTIONS ── */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 18px;
+    border: 2.5px solid #e8e8e8;
+    border-radius: 16px;
+    background: #fafafa;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--text);
+    transition: all 0.18s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #fff5f2;
+    transform: translateX(4px);
+  }
+  .option-letter {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .option-btn:hover:not(:disabled) .option-letter {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* States */
+  .option-btn.correct {
+    border-color: #00b894;
+    background: #e8fff8;
+    animation: pulse-green 0.4s;
+  }
+  .option-btn.correct .option-letter { background: #00b894; color: #fff; }
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: #fff0ef;
+    animation: shake 0.4s;
+  }
+  .option-btn.wrong .option-letter { background: var(--red); color: #fff; }
+  .option-btn.reveal-correct {
+    border-color: #00b894;
+    background: #e8fff8;
+    opacity: 0.85;
+  }
+  .option-btn.reveal-correct .option-letter { background: #00b894; color: #fff; }
+  .option-btn:disabled { cursor: default; }
+
+  @keyframes pulse-green {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25%      { transform: translateX(-8px); }
+    75%      { transform: translateX(8px); }
+  }
+
+  /* ── FEEDBACK ── */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: none;
+    animation: fadeUp 0.3s;
+  }
+  .feedback-box.show { display: flex; align-items: center; gap: 10px; }
+  .feedback-box.correct-fb { background: #e8fff8; color: #00b894; border: 2px solid #00b894; }
+  .feedback-box.wrong-fb   { background: #fff0ef; color: #d63031; border: 2px solid var(--red); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    gap: 10px;
+  }
+  .nav-btn {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 11px 28px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-prev {
+    background: #f0f0f0;
+    color: var(--muted);
+  }
+  .btn-prev:hover { background: #e0e0e0; transform: translateX(-2px); }
+  .btn-next {
+    background: linear-gradient(135deg, var(--primary), #f7b733);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(255,107,53,0.35);
+  }
+  .btn-next:hover { transform: translateX(2px) translateY(-1px); box-shadow: 0 6px 18px rgba(255,107,53,0.4); }
+  .btn-next:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+  /* ── SCORE CARD ── */
+  .score-card {
+    display: none;
+    background: var(--card);
+    border-radius: 28px;
+    padding: 40px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--border);
+    animation: slideIn 0.5s;
+  }
+  .score-card.show { display: block; }
+  .trophy { font-size: 5rem; animation: bounce 0.8s infinite alternate; }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-12px); }
+  }
+  .score-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 12px 0 4px;
+  }
+  .score-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .score-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .section-scores {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .sec-score-box {
+    padding: 12px 20px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #fff;
+    min-width: 110px;
+  }
+  .restart-btn {
+    margin-top: 24px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 13px 40px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), #f7b733);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255,107,53,0.35);
+    transition: all 0.2s;
+  }
+  .restart-btn:hover { transform: scale(1.05); }
+
+  .q-counter-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px 20px 0;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: all 0.3s;
+  }
+  .dot.answered-correct { background: #00b894; }
+  .dot.answered-wrong   { background: var(--red); }
+  .dot.current          { background: var(--primary); transform: scale(1.4); }
+
+  .set-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: #8a6000;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 480px) {
+    .question-card { padding: 22px 18px 18px; }
+    .option-btn { padding: 11px 14px; font-size: 0.9rem; }
+    .nav-btn { padding: 10px 20px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌟 Class 2 Revision Quiz 🌟</h1>
+  <p>Science &nbsp;•&nbsp; English &nbsp;•&nbsp; Mathematics</p>
+  <div class="stars-row">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</header>
+
+<!-- Subject Filter Tabs -->
+<div class="tab-bar">
+  <button class="tab-btn active-all" onclick="filterSection('all', this)">📚 All Questions</button>
+  <button class="tab-btn" onclick="filterSection('science', this)">🌿 Science</button>
+  <button class="tab-btn" onclick="filterSection('english', this)">📖 English</button>
+  <button class="tab-btn" onclick="filterSection('maths', this)">🔢 Maths</button>
+</div>
+
+<!-- Progress -->
+<div class="progress-wrap">
+  <div class="progress-info">
+    <span id="prog-label">Question 1 of 50</span>
+    <span id="score-label">Score: 0</span>
+  </div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar"></div></div>
+</div>
+
+<!-- Dots -->
+<div class="q-counter-dots" id="dot-row"></div>
+
+<!-- Quiz Container -->
+<div class="quiz-container">
+  <div class="question-card" id="q-card">
+    <div class="q-meta">
+      <span class="q-number" id="q-badge">Q1</span>
+      <span class="q-subject-label" id="q-subject-label">Science</span>
+      <span class="set-badge" id="q-set-badge">Set 1</span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+    <div class="nav-row">
+      <button class="nav-btn btn-prev" onclick="navigate(-1)">← Back</button>
+      <button class="nav-btn btn-next" id="next-btn" onclick="navigate(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- Score Card -->
+  <div class="score-card" id="score-card">
+    <div class="trophy" id="trophy-emoji">🏆</div>
+    <div class="score-title" id="score-title">Fantastic!</div>
+    <div class="score-num" id="score-num">0/50</div>
+    <div class="score-sub" id="score-sub"></div>
+    <div class="section-scores" id="section-scores"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again!</button>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // ── SET 1 · SCIENCE ──
+  { set:1, section:'science', q:'Which of these gives us energy to work and play?', opts:['Rice and Chapati','Fruits and Vegetables','Only Water'], ans:0 },
+  { set:1, section:'science', q:'Food items like Milk, Eggs, and Meat help our body to:', opts:['Become weak','Grow and be strong','Sleep only'], ans:1 },
+  { set:1, section:'science', q:'Fruits and vegetables help us to:', opts:['See and hear better','Fight against diseases','Both A and B'], ans:2 },
+  { set:1, section:'science', q:'We should eat food that is:', opts:['Sold by street vendors','Covered and clean','Stale and old'], ans:1 },
+  { set:1, section:'science', q:'What should we do before eating food?', opts:['Play with toys','Wash our hands well','Drink coffee'], ans:1 },
+  { set:1, section:'science', q:'Plants that are tall and strong with a thick brown stem are called:', opts:['Herbs','Shrubs','Trees'], ans:2 },
+  { set:1, section:'science', q:'The thick woody stem of a tree is called:', opts:['Trunk','Branch','Leaf'], ans:0 },
+  { set:1, section:'science', q:'Rose and Tulsi are examples of:', opts:['Trees','Shrubs','Creepers'], ans:1 },
+  { set:1, section:'science', q:'Which plant has a soft and green stem?', opts:['Banyan Tree','Mint (Pudina)','Rose'], ans:1 },
+  { set:1, section:'science', q:'Money plant needs support to grow, so it is a:', opts:['Climber','Shrub','Tree'], ans:0 },
+  { set:1, section:'science', q:'Watermelon grows along the ground because it is a:', opts:['Herb','Creeper','Climber'], ans:1 },
+  { set:1, section:'science', q:'Which part of the plant grows under the ground and takes water from soil?', opts:['Flower','Stem','Roots'], ans:2 },
+  { set:1, section:'science', q:"Which part is called the 'Kitchen of the plant'?", opts:['Leaf','Fruit','Root'], ans:0 },
+  { set:1, section:'science', q:'A fruit grows from a:', opts:['Seed','Flower','Root'], ans:1 },
+  // ── SET 1 · ENGLISH ──
+  { set:1, section:'english', q:'Identify the NOUN: "The boy is playing with a ball."', opts:['Playing','Boy','With'], ans:1 },
+  { set:1, section:'english', q:"Choose the correct PRONOUN for 'Sanjib':", opts:['She','It','He'], ans:2 },
+  { set:1, section:'english', q:'Identify the VERB (Action word): "Birds fly in the sky."', opts:['Birds','Fly','Sky'], ans:1 },
+  { set:1, section:'english', q:'Which is an ADJECTIVE (Describing word)? "The rose is red."', opts:['Rose','Is','Red'], ans:2 },
+  // ── SET 1 · MATHS ──
+  { set:1, section:'maths', q:'What is the place value of 5 in 52?', opts:['5 Ones','5 Tens (50)','5 Hundreds'], ans:1 },
+  { set:1, section:'maths', q:'25 + 10 is equal to:', opts:['30','35','45'], ans:1 },
+  { set:1, section:'maths', q:'What comes before 100?', opts:['99','101','90'], ans:0 },
+  { set:1, section:'maths', q:'A triangle has ____ sides.', opts:['4','2','3'], ans:2 },
+  { set:1, section:'maths', q:'5 × 3 = ?', opts:['15','10','8'], ans:0 },
+  { set:1, section:'maths', q:'Which is the smallest number? 45, 21, 67, 12', opts:['21','12','45'], ans:1 },
+  { set:1, section:'maths', q:'If you have 10 chocolates and give 4 to your sister, how many are left?', opts:['5','7','6'], ans:2 },
+  // ── SET 2 · ENGLISH ──
+  { set:2, section:'english', q:'Which word is a Proper Noun? "I live in Delhi."', opts:['Live','Delhi','I'], ans:1 },
+  { set:2, section:'english', q:'Fill in the blank with a Pronoun: "Riya is a girl. ____ is my friend."', opts:['He','It','She'], ans:2 },
+  { set:2, section:'english', q:'Find the Verb: "The dog barks loudly."', opts:['Dog','Barks','Loudly'], ans:1 },
+  { set:2, section:'english', q:'Choose the correct Adjective: "The elephant is a ____ animal."', opts:['Big','Fast','Red'], ans:0 },
+  { set:2, section:'english', q:'Which word is a Noun? "The apple is on the table."', opts:['Apple','Table','Both A and B'], ans:2 },
+  { set:2, section:'english', q:'Select the action word (Verb): "Ram is eating a mango."', opts:['Ram','Eating','Mango'], ans:1 },
+  { set:2, section:'english', q:"Pronoun for 'The Bus':", opts:['He','She','It'], ans:2 },
+  { set:2, section:'english', q:"Opposite of 'Tall' (Adjective):", opts:['Short','Big','Long'], ans:0 },
+  // ── SET 2 · MATHS ──
+  { set:2, section:'maths', q:'40 + 8 is equal to:', opts:['408','48','84'], ans:1 },
+  { set:2, section:'maths', q:'What is the number name of 75?', opts:['Sixty-five','Seventy-five','Eighty-five'], ans:1 },
+  { set:2, section:'maths', q:'18 - 9 = ?', opts:['8','7','9'], ans:2 },
+  { set:2, section:'maths', q:'Which shape has no corners?', opts:['Square','Circle','Triangle'], ans:1 },
+  { set:2, section:'maths', q:'2 × 9 = ?', opts:['18','16','20'], ans:0 },
+  { set:2, section:'maths', q:'What is 10 more than 50?', opts:['40','60','70'], ans:1 },
+  { set:2, section:'maths', q:'A rectangle has ____ corners.', opts:['3','4','5'], ans:1 },
+  { set:2, section:'maths', q:'10, 20, 30, ____. What comes next?', opts:['35','40','50'], ans:1 },
+  { set:2, section:'maths', q:'Which is greater: 89 or 98?', opts:['89','98','Both are equal'], ans:1 },
+  { set:2, section:'maths', q:'0 + 15 = ?', opts:['0','1','15'], ans:2 },
+  // ── SET 2 · SCIENCE ──
+  { set:2, section:'science', q:'We get wood and fruits from:', opts:['Animals','Plants','Stones'], ans:1 },
+  { set:2, section:'science', q:'Which of these is a Shrub?', opts:['Rose','Mango','Grass'], ans:0 },
+  { set:2, section:'science', q:'Herbs have a ____ stem.', opts:['Hard and woody','Soft and green','Thick and brown'], ans:1 },
+  { set:2, section:'science', q:'Which plant grows in water?', opts:['Cactus','Lotus','Neem'], ans:1 },
+  { set:2, section:'science', q:'We should avoid eating ____ food.', opts:['Fresh','Junk (like too much ice cream)','Home-cooked'], ans:1 },
+  { set:2, section:'science', q:'Which part of the plant becomes a fruit?', opts:['Root','Flower','Leaf'], ans:1 },
+  { set:2, section:'science', q:'Pumpkin is a:', opts:['Tree','Climber','Creeper'], ans:2 },
+];
+
+const LETTERS = ['A','B','C'];
+const SECTION_ICONS = { science:'🌿', english:'📖', maths:'🔢' };
+const SECTION_COLORS = { science:'#fd79a8', english:'#74b9ff', maths:'#00b894' };
+
+let activeFilter = 'all';
+let filteredQ = [];
+let currentIdx = 0;
+let answered = [];  // per-filteredQ index: null | 'correct' | 'wrong'
+let score = 0;
+let sectionScores = { science:[0,0], english:[0,0], maths:[0,0] };
+
+function filterSection(sec, btn) {
+  activeFilter = sec;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.className = 'tab-btn';
+  });
+  btn.classList.add('active-' + sec);
+  buildFilteredList();
+  currentIdx = 0;
+  score = 0;
+  sectionScores = { science:[0,0], english:[0,0], maths:[0,0] };
+  answered = new Array(filteredQ.length).fill(null);
+  document.getElementById('score-card').classList.remove('show');
+  document.getElementById('q-card').style.display = '';
+  renderQuestion();
+  buildDots();
+}
+
+function buildFilteredList() {
+  filteredQ = activeFilter === 'all' ? [...ALL_QUESTIONS]
+    : ALL_QUESTIONS.filter(q => q.section === activeFilter);
+}
+
+function buildDots() {
+  const row = document.getElementById('dot-row');
+  row.innerHTML = '';
+  filteredQ.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === currentIdx ? ' current' : '');
+    d.id = 'dot-' + i;
+    row.appendChild(d);
+  });
+}
+
+function updateDots() {
+  filteredQ.forEach((_, i) => {
+    const d = document.getElementById('dot-' + i);
+    if (!d) return;
+    d.className = 'dot';
+    if (i === currentIdx) d.classList.add('current');
+    else if (answered[i] === 'correct') d.classList.add('answered-correct');
+    else if (answered[i] === 'wrong')   d.classList.add('answered-wrong');
+  });
+}
+
+function renderQuestion() {
+  const q = filteredQ[currentIdx];
+  const card = document.getElementById('q-card');
+
+  // Card color class
+  card.className = 'question-card card-' + q.section;
+
+  // Badge
+  const badge = document.getElementById('q-badge');
+  badge.textContent = 'Q' + (currentIdx + 1);
+  badge.className = 'q-number badge-' + q.section;
+
+  document.getElementById('q-subject-label').textContent =
+    SECTION_ICONS[q.section] + ' ' + q.section.charAt(0).toUpperCase() + q.section.slice(1);
+  document.getElementById('q-set-badge').textContent = 'Set ' + q.set;
+  document.getElementById('q-text').textContent = q.q;
+
+  // Options
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, btn);
+
+    // Restore state if already answered
+    if (answered[currentIdx] !== null) {
+      btn.disabled = true;
+      if (i === q.ans) btn.classList.add('correct');
+      else if (answered[currentIdx] === 'wrong' && btn === grid.children[i])
+        ; // handled below
+    }
+    grid.appendChild(btn);
+  });
+
+  // Re-apply wrong state
+  if (answered[currentIdx] === 'wrong') {
+    // find which was chosen — we store chosen in answered array as object
+    const choice = answeredChoice[currentIdx];
+    if (choice !== undefined) grid.children[choice].classList.add('wrong');
+    grid.children[q.ans].classList.add('reveal-correct');
+    // remove wrong class from reveal
+    grid.children[q.ans].classList.remove('wrong');
+  }
+
+  // Feedback
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  if (answered[currentIdx] === 'correct') {
+    fb.className = 'feedback-box show correct-fb';
+    fb.innerHTML = '✅ Correct! Great job!';
+  } else if (answered[currentIdx] === 'wrong') {
+    fb.className = 'feedback-box show wrong-fb';
+    fb.innerHTML = `❌ Oops! Correct answer is: <strong>${LETTERS[q.ans]}) ${q.opts[q.ans]}</strong>`;
+  }
+
+  // Next button
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.disabled = answered[currentIdx] === null;
+  nextBtn.textContent = currentIdx === filteredQ.length - 1 ? '🏁 Finish!' : 'Next →';
+
+  // Progress
+  const done = answered.filter(a => a !== null).length;
+  document.getElementById('prog-label').textContent = `Question ${currentIdx+1} of ${filteredQ.length}`;
+  document.getElementById('score-label').textContent = `Score: ${score}`;
+  document.getElementById('prog-bar').style.width = (done / filteredQ.length * 100) + '%';
+
+  updateDots();
+}
+
+// Store chosen option index per question
+const answeredChoice = {};
+
+function selectAnswer(choiceIdx, btn) {
+  if (answered[currentIdx] !== null) return;
+  const q = filteredQ[currentIdx];
+  const grid = document.getElementById('options-grid');
+
+  answeredChoice[currentIdx] = choiceIdx;
+
+  Array.from(grid.children).forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback-box');
+  const nextBtn = document.getElementById('next-btn');
+
+  if (choiceIdx === q.ans) {
+    btn.classList.add('correct');
+    answered[currentIdx] = 'correct';
+    score++;
+    sectionScores[q.section][0]++;
+    fb.className = 'feedback-box show correct-fb';
+    fb.innerHTML = '✅ Correct! Great job! 🌟';
+  } else {
+    btn.classList.add('wrong');
+    grid.children[q.ans].classList.add('reveal-correct');
+    answered[currentIdx] = 'wrong';
+    fb.className = 'feedback-box show wrong-fb';
+    fb.innerHTML = `❌ Oops! Correct answer is: <strong>${LETTERS[q.ans]}) ${q.opts[q.ans]}</strong>`;
+  }
+  sectionScores[q.section][1]++;
+
+  nextBtn.disabled = false;
+  nextBtn.textContent = currentIdx === filteredQ.length - 1 ? '🏁 Finish!' : 'Next →';
+
+  document.getElementById('score-label').textContent = `Score: ${score}`;
+  updateDots();
+}
+
+function navigate(dir) {
+  const newIdx = currentIdx + dir;
+  if (newIdx < 0) return;
+  if (newIdx >= filteredQ.length) {
+    showScoreCard();
+    return;
+  }
+  currentIdx = newIdx;
+  renderQuestion();
+}
+
+function showScoreCard() {
+  document.getElementById('q-card').style.display = 'none';
+  const sc = document.getElementById('score-card');
+  sc.classList.add('show');
+  const total = filteredQ.length;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById('score-num').textContent = `${score}/${total}`;
+
+  let emoji, title, sub;
+  if (pct === 100)      { emoji='🏆'; title='PERFECT SCORE!'; sub='You are a superstar! 🌟🌟🌟'; }
+  else if (pct >= 80)   { emoji='🎉'; title='Excellent!';      sub='Almost perfect! Keep it up! 🌟🌟'; }
+  else if (pct >= 60)   { emoji='😊'; title='Good Job!';       sub='You did well! Practice more! 🌟'; }
+  else if (pct >= 40)   { emoji='😄'; title='Keep Trying!';    sub="Don't give up! You'll do better! 💪"; }
+  else                  { emoji='📚'; title='More Practice!';   sub='Read your notes and try again! 💪'; }
+
+  document.getElementById('trophy-emoji').textContent = emoji;
+  document.getElementById('score-title').textContent = title;
+  document.getElementById('score-sub').textContent = sub + ` (${pct}%)`;
+
+  // Section breakdown
+  const secDiv = document.getElementById('section-scores');
+  secDiv.innerHTML = '';
+  const secs = activeFilter === 'all'
+    ? ['science','english','maths']
+    : [activeFilter];
+  secs.forEach(sec => {
+    const [got, tot] = sectionScores[sec];
+    if (tot === 0) return;
+    const box = document.createElement('div');
+    box.className = 'sec-score-box';
+    box.style.background = SECTION_COLORS[sec];
+    box.innerHTML = `${SECTION_ICONS[sec]} ${sec.charAt(0).toUpperCase()+sec.slice(1)}<br><strong>${got}/${tot}</strong>`;
+    secDiv.appendChild(box);
+  });
+}
+
+function restartQuiz() {
+  score = 0;
+  sectionScores = { science:[0,0], english:[0,0], maths:[0,0] };
+  answered = new Array(filteredQ.length).fill(null);
+  Object.keys(answeredChoice).forEach(k => delete answeredChoice[k]);
+  currentIdx = 0;
+  document.getElementById('score-card').classList.remove('show');
+  document.getElementById('q-card').style.display = '';
+  renderQuestion();
+  buildDots();
+}
+
+// Init
+filterSection('all', document.querySelector('.tab-btn'));
+</script>
+</body>
+</html>
